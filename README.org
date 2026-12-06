@@ -40,6 +40,8 @@ I will put a tree like this in every *important* folder.
 
 ** Instructions
 
+For the OCI remote lab requirements and initial infrastructure design, see [[./infra/README.md][infra/README.md]].
+
 *** Installation with new hardware
 
 1. Boot into the NixOS installer;
