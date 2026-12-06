@@ -20,6 +20,8 @@
     graphical.wayland.enable = true;
     graphical.greetd.enable = true;
 
+    services.tailscale.enable = true;
+
     core = {
       boot.quietboot.enable = true;
       cachix.enable = true;
