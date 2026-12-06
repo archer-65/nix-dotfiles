@@ -47,6 +47,11 @@
   # Shown by `nixos-version --json` and `nixos-rebuild list-generations`.
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
+  # Cross compilation
+  boot.binfmt.emulatedSystems = [
+    "aarch64-linux"
+  ];
+
   networking.interfaces.enp42s0.useDHCP = true;
 
   # Graphics
