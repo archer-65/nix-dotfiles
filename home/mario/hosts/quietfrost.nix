@@ -40,6 +40,7 @@
 
     dev = {
       cc.enable = true;
+      github-actions.enable = true;
       nix.enable = true;
       java.enable = true;
       js.enable = true;

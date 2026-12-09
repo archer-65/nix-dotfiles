@@ -22,6 +22,7 @@
     };
 
     dev = {
+      github-actions.enable = true;
       nix.enable = true;
       kube.enable = true;
       python.enable = true;

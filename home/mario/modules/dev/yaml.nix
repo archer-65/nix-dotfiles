@@ -16,10 +16,6 @@ in {
       yaml-language-server
       yamllint
       yamlfmt
-
-      # GitHub Actions
-      actionlint # linter
-      zizmor # static analysis
     ];
   };
 }

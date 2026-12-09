@@ -42,6 +42,7 @@
     "term/alacritty" = import ./term/alacritty.nix;
 
     "dev/cc" = import ./dev/cc.nix;
+    "dev/github-actions" = import ./dev/github-actions.nix;
     "dev/js" = import ./dev/js.nix;
     "dev/java" = import ./dev/java.nix;
     "dev/kube" = import ./dev/kube.nix;
