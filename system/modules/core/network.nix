@@ -23,7 +23,7 @@
     ];
 
     networkmanager = {
-      enable = true;
+      enable = lib.mkDefault true;
       dns = "systemd-resolved";
       wifi.powersave = true;
     };
@@ -39,13 +39,8 @@
         DNSOverTLS = "opportunistic";
       };
     };
-
-    # VPN
-    tailscale.enable = true;
   };
 
-  # According to 23.11 release notes, wait-online target has long been fixed.
-  # Spoiler, it's not.
-  systemd.network.wait-online.enable = false;
+  systemd.network.wait-online.enable = lib.mkDefault false;
   systemd.services.NetworkManager-wait-online.enable = false;
 }

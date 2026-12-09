@@ -6,6 +6,7 @@
   "core/nix-ld" = import ./core/nix-ld.nix;
   "core/packages" = import ./core/packages.nix;
   "core/security" = import ./core/security.nix;
+  "core/server" = import ./core/server.nix;
   "core/settings" = import ./core/settings.nix;
   "core/user" = import ./core/user.nix;
 
@@ -31,6 +32,7 @@
   "services/plex" = import ./services/plex.nix;
   "services/jellyfin" = import ./services/jellyfin.nix;
   "services/printing" = import ./services/printing.nix;
+  "services/tailscale" = import ./services/tailscale.nix;
 
   "credentials/sops" = import ./credentials/sops.nix;
   "credentials/ssh" = import ./credentials/ssh.nix;

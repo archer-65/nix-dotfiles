@@ -15,7 +15,7 @@
       auto-optimise-store = true;
 
       # let the system decide the number of max jobs
-      max-jobs = "auto";
+      max-jobs = lib.mkDefault "auto";
 
       # build inside sandboxed environments
       sandbox = true;
@@ -62,8 +62,8 @@
       use-cgroups = true;
 
       # for direnv GC roots
-      keep-outputs = true;
-      keep-derivations = true;
+      keep-outputs = lib.mkDefault true;
+      keep-derivations = lib.mkDefault true;
     };
 
     gc = {
@@ -98,7 +98,7 @@
   };
 
   # https://github.com/NotAShelf/nyx/blob/d407b4d6e5ab7f60350af61a3d73a62a5e9ac660/modules/core/common/system/nix/module.nix#L236-L244
-  systemd.services.nix-gc = {
+  systemd.services.nix-gc = lib.mkIf (!config.system.modules.core.server.enable) {
     unitConfig.ConditionACPower = true;
   };
 }
