@@ -7,12 +7,7 @@
 ;;; Code:
 
 (setup (:require ibuffer)
-  ;; Redefine size column to display human readable size
-  (define-ibuffer-column size
-    (:name "Size"
-     :inline t
-     :header-mouse-map ibuffer-size-header-map)
-    (file-size-human-readable (buffer-size)))
+  (setopt ibuffer-human-readable-size t)
   ;; Modify the default ibuffer-formats
   (setopt ibuffer-formats
            '((mark modified read-only locked " "

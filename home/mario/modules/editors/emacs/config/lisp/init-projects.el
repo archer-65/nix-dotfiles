@@ -15,6 +15,8 @@
 (setup magit
   (elpaca transient)
   (elpaca (magit :wait t))
+  ;; Git can open COMMIT_EDITMSG via emacsclient before the first magit-status.
+  (require 'git-commit)
   (:autoload magit-status)
   (setopt magit-display-buffer-function 'magit-display-buffer-same-window-except-diff-v1))
 
