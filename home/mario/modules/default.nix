@@ -8,13 +8,6 @@
     "credentials/mail" = import ./credentials/mail.nix;
     "credentials/bitwarden" = import ./credentials/bitwarden.nix;
 
-    "xorg" = import ./xorg;
-    "xorg/qtile" = import ./xorg/qtile;
-    "xorg/greenclip" = import ./xorg/greenclip.nix;
-    "xorg/autorandr" = import ./xorg/autorandr.nix;
-    "xorg/picom" = import ./xorg/picom.nix;
-    "xorg/locker" = import ./xorg/locker.nix;
-
     "wayland" = import ./wayland;
     "wayland/sway" = import ./wayland/sway.nix;
     "wayland/hyprland" = import ./wayland/hyprland.nix;

@@ -5,13 +5,7 @@
   ...
 }:
 with lib; let
-  cfgXorg = config.mario.modules.xorg;
   cfgWayland = config.mario.modules.wayland;
-
-  # Creative XOR operator :D
-  cfgExclusive =
-    (cfgXorg.enable || cfgWayland.enable)
-    && (!(cfgXorg.enable && cfgWayland.enable));
 
   fonts = with pkgs; [
     # Micro$oft
@@ -62,14 +56,7 @@ with lib; let
     transmission_4-gtk
   ];
 in {
-  config = mkIf (cfgXorg.enable || cfgWayland.enable) {
-    assertions = [
-      {
-        assertion = cfgExclusive;
-        message = "Can't enable customization for both Xorg and Wayland.";
-      }
-    ];
-
+  config = mkIf (cfgWayland.enable) {
     home.packages =
       desktop
       ++ files

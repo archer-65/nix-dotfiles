@@ -11,9 +11,7 @@
 
   "graphical/common" = import ./graphical/common.nix;
   "graphical/portals" = import ./graphical/portals.nix;
-  "graphical/xorg" = import ./graphical/xorg.nix;
   "graphical/wayland" = import ./graphical/wayland.nix;
-  "graphical/sddm" = import ./graphical/sddm.nix;
   "graphical/greetd" = import ./graphical/greetd.nix;
   "graphical/gnome" = import ./graphical/gnome.nix;
 
