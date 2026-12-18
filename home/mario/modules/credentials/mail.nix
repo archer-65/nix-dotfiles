@@ -41,175 +41,23 @@ in {
           };
         };
       };
-
-      # "gmail.imap" = rec {
-      #   primary = false;
-      #   flavor = "gmail.com";
-      #   realName = "Mario Liguori";
-      #   address = "mario.liguori.056@gmail.com";
-      #   userName = address;
-      #   passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup gmailPrimary password";
-
-      #   notmuch.enable = true;
-      #   msmtp.enable = true;
-
-      #   mbsync.enable = true;
-      #   mbsync.subFolders = "Verbatim";
-
-      #   mbsync.groups.gmail.channels = {
-      #     inbox = {
-      #       farPattern = "INBOX";
-      #       nearPattern = "inbox";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     sent = {
-      #       farPattern = "[Gmail]/Sent Mail";
-      #       nearPattern = "sent";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     archive = {
-      #       farPattern = "[Gmail]/All Mail";
-      #       nearPattern = "archive";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "None";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     drafts = {
-      #       farPattern = "[Gmail]/Drafts";
-      #       nearPattern = "drafts";
-      #       extraConfig =
-      #         {
-      #           Sync = "Pull";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     trash = {
-      #       farPattern = "[Gmail]/Trash";
-      #       nearPattern = "trash";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "None";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     spam = {
-      #       farPattern = "[Gmail]/Spam";
-      #       nearPattern = "spam";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-      #   };
-      # };
-
-      # unina = rec {
-      #   primary = false;
-      #   realName = "Mario Liguori";
-      #   userName = "mario.liguori6";
-      #   address = "mario.liguori6@studenti.unina.it";
-      #   passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup unina password";
-
-      #   imap = {
-      #     host = "studenti.unina.it";
-      #     port = 993;
-      #     tls.enable = true;
-      #   };
-
-      #   smtp = {
-      #     host = "studenti.unina.it";
-      #     port = 465;
-      #     tls.enable = true;
-      #   };
-
-      #   notmuch.enable = true;
-      #   msmtp.enable = true;
-
-      #   mbsync.enable = true;
-      #   mbsync.subFolders = "Verbatim";
-      #   mbsync.groups.unina.channels = {
-      #     inbox = {
-      #       farPattern = "INBOX";
-      #       nearPattern = "inbox";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     sent = {
-      #       farPattern = "Posta inviata";
-      #       nearPattern = "sent";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     drafts = {
-      #       farPattern = "Bozze";
-      #       nearPattern = "drafts";
-      #       extraConfig =
-      #         {
-      #           Sync = "Pull";
-      #           Expunge = "Both";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-
-      #     trash = {
-      #       farPattern = "Posta eliminata";
-      #       nearPattern = "trash";
-      #       extraConfig =
-      #         {
-      #           Sync = "All";
-      #           Expunge = "None";
-      #         }
-      #         // channelExtraConfig;
-      #     };
-      #   };
-      # };
     };
 
     programs.notmuch = {
       enable = true;
 
-      new = {
-        tags = ["new"];
-        ignore = [];
-      };
+      settings = {
+        new = {
+          tags = ["new"];
+          ignore = [];
+        };
 
-      search = {
-        excludeTags = ["deleted" "spam"];
-      };
+        search = {
+          exclude_tags = ["deleted" "spam"];
+        };
 
-      maildir.synchronizeFlags = true;
+        maildir.synchronize_flags = true;
+      };
 
       hooks = let
         tag-and-notify = ''
