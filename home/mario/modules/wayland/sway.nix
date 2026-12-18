@@ -8,6 +8,26 @@
 with lib; let
   cfg = config.mario.modules.wayland;
   cfgTheme = config.mario.modules.themes;
+
+  # The shell stack owns the launcher, clipboard, session menu, screenshots,
+  # lock/idle and media keys; its shared commands adapt to the selected one.
+  noctalia = cfg.shell == "noctalia";
+  inherit (cfg.commands)
+    launcher
+    powerMenu
+    clipboard
+    emoji
+    windowSwitcher
+    windowSwitcherReverse
+    screenshotFullCopy
+    screenshotFullSave
+    screenshotAreaCopy
+    screenshotAreaSave
+    volumeUp
+    volumeDown
+    volumeMute
+    brightnessUp
+    brightnessDown;
 in {
   config = mkIf (cfg.enable && (elem "sway" cfg.wm)) {
     stylix.targets.sway.enable = true;
@@ -125,6 +145,12 @@ in {
               command = "shortcuts_inhibitor disable";
               criteria = {app_id = "^chrome-.*";};
             }
+          ]
+          ++ optionals noctalia [
+            {
+              command = "floating enable";
+              criteria = {app_id = "dev.noctalia.Noctalia";};
+            }
           ];
         };
 
@@ -142,6 +168,8 @@ in {
           {
             command = "polychromatic-tray-applet";
           }
+        ]
+        ++ optionals (!noctalia) [
           {
             command = "exec wl-paste --type text --watch cliphist store";
           }
@@ -234,26 +262,30 @@ in {
           "${mod}+equal" = "scratchpad show";
 
           # XF86
-          "XF86AudioRaiseVolume" = "exec pamixer -u && pamixer -i 5";
-          "XF86AudioLowerVolume" = "exec pamixer -u && pamixer -d 5";
-          "XF86AudioMute" = "exec pamixer -t";
-          "XF86MonBrightnessUp" = "exec brightnessctl s +5%";
-          "XF86MonBrightnessDown" = "exec brightnessctl s 5%-";
+          "XF86AudioRaiseVolume" = "exec ${volumeUp}";
+          "XF86AudioLowerVolume" = "exec ${volumeDown}";
+          "XF86AudioMute" = "exec ${volumeMute}";
+          "XF86MonBrightnessUp" = "exec ${brightnessUp}";
+          "XF86MonBrightnessDown" = "exec ${brightnessDown}";
 
           # Launchers
-          "${mod}+d" = "exec rofi -no-lazy-grab -show drun -modi run\\,drun\\,window -theme $HOME/.config/rofi/themes/launcher";
-          "${mod}+Shift+q" = "exec rofi-powermenu";
-          "${mod}+slash" = "exec rofi -show emoji -modi emoji -theme $HOME/.config/rofi/themes/emoji";
+          "${mod}+d" = "exec ${launcher}";
+          "${mod}+Shift+q" = "exec ${powerMenu}";
+          "${mod}+slash" = "exec ${emoji}";
           "${mod}+p" = "exec rofi-rbw";
 
+          # Window switcher
+          "Alt+Tab" = "exec ${windowSwitcher}";
+          "Alt+Shift+Tab" = "exec ${windowSwitcherReverse}";
+
           # Clipboard
-          "${mod}+comma" = "exec cliphist list | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/themes/clipboard | cliphist decode | wl-copy";
+          "${mod}+comma" = "exec ${clipboard}";
 
           # Screenshots
-          "Print" = "exec grimshot --notify copy";
-          "Shift+Print" = "exec grimshot --notify save";
-          "${mod}+Print" = "exec grimshot --notify copy area";
-          "${mod}+Shift+Print" = "exec grimshot --notify save area";
+          "Print" = "exec ${screenshotFullCopy}";
+          "Shift+Print" = "exec ${screenshotFullSave}";
+          "${mod}+Print" = "exec ${screenshotAreaCopy}";
+          "${mod}+Shift+Print" = "exec ${screenshotAreaSave}";
 
           # Apps
           "${mod}+Return" = "exec ${term}";
@@ -273,14 +305,6 @@ in {
       config = {
         common.default = ["*"];
         sway.default = ["gtk" "wlr"];
-      };
-    };
-
-    mario.modules = {
-      apps.dunst.enable = true;
-      wayland = {
-        locker.enable = true;
-        waybar.enable = true;
       };
     };
   };

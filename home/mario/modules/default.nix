@@ -9,9 +9,11 @@
     "credentials/bitwarden" = import ./credentials/bitwarden.nix;
 
     "wayland" = import ./wayland;
+    "wayland/classic" = import ./wayland/classic.nix;
     "wayland/sway" = import ./wayland/sway.nix;
     "wayland/hyprland" = import ./wayland/hyprland.nix;
     "wayland/locker" = import ./wayland/locker.nix;
+    "wayland/noctalia" = import ./wayland/noctalia.nix;
     "wayland/waybar" = import ./wayland/waybar.nix;
 
     "apps/beancount" = import ./apps/beancount.nix;

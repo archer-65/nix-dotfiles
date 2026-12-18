@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  outputs,
   ...
 }:
 with lib; let
@@ -10,28 +9,29 @@ with lib; let
 in {
   options.system.modules.graphical.greetd = {
     enable = mkEnableOption "greetd configuration";
+    greeter = mkOption {
+      type = types.enum ["tuigreet" "noctalia"];
+      default = "tuigreet";
+      description = "Login greeter to run under greetd";
+    };
+    noctaliaSyncUsers = mkOption {
+      type = types.listOf types.str;
+      default = [config.primaryUser.name];
+      description = "Users allowed to sync Noctalia appearance into the greeter without re-authenticating";
+      example = ["mario"];
+    };
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
-      # TODO: change theme!
-      (catppuccin-gtk.override {
-        accents = ["mauve"];
-        size = "compact";
-        variant = "mocha";
-      })
-    ];
-
-    # FIXME: greetd + sway seems borked. Find a workaround or remove the entire config.
-    # tuigreet works great, but has to be tuned "graphically" if you care about that.
     services.greetd = {
-      settings = {
-        default_session = {
-          # command = "${config.programs.sway.package}/bin/sway --config ${greetd-sway-config}";
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --remember";
+      enable = true;
+      settings.default_session =
+        {
           user = "greeter";
+        }
+        // optionalAttrs (cfg.greeter == "tuigreet") {
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --remember";
         };
-      };
     };
 
     # I've had permission issues on `/var/empty/.cache` lately with greetd. Give him a home.
@@ -40,34 +40,21 @@ in {
       createHome = true;
     };
 
-    services.displayManager.regreet = {
+    services.displayManager.noctalia-greeter = mkIf (cfg.greeter == "noctalia") {
       enable = true;
       settings = {
-        theme = {
-          name = "Adwaita";
-          package = pkgs.gnome-themes-extra;
+        keyboard = {
+          layout = "us";
+          variant = "altgr-intl";
+          options = "ctrl:nocaps";
         };
-        iconTheme = {
-          name = "Adwaita";
-          package = pkgs.adwaita-icon-theme;
-        };
-        cursorTheme = {
-          name = "Bibata-Modern-Classic";
-          package = pkgs.bibata-cursors;
-        };
-        font = {
-          name = "Roboto";
-          size = 16;
-          package = pkgs.roboto;
-        };
-        background = {
-          path = outputs.wallpapers.nixos-dark.src;
-          fit = "Cover";
-        };
-        GTK = {
-          application_prefer_dark_theme = lib.mkDefault true;
-        };
+        cursor.size = 24;
       };
+      cursorTheme = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+      };
+      passwordlessSyncUsers = cfg.noctaliaSyncUsers;
     };
   };
 }

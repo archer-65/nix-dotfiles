@@ -58,6 +58,28 @@ in {
         browser = "${pkgs.firefox}/bin/firefox";
         editor = "emacsclient -c";
         fm = "thunar";
+
+        # The shell stack replaces rofi, waybar, swaylock and swayidle, so the
+        # shared commands point keybindings at its IPC or the classic tools.
+        noctalia = cfg.shell == "noctalia";
+        inherit (cfg.commands)
+          launcher
+          powerMenu
+          clipboard
+          emoji
+          windowSwitcher
+          windowSwitcherReverse
+          screenshotFullCopy
+          screenshotFullSave
+          screenshotAreaCopy
+          screenshotAreaSave
+          volumeUp
+          volumeDown
+          volumeMute
+          brightnessUp
+          brightnessDown
+          barToggle
+          configReload;
       in {
         config = {
           general = {
@@ -142,6 +164,16 @@ in {
           }
         ];
 
+        # Noctalia animates its own surfaces; let it, instead of stacking
+        # Hyprland's layer animations on top (which can cause tearing).
+        layer_rule = optionals noctalia [
+          {
+            name = "noctalia-no-anim";
+            match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+            no_anim = true;
+          }
+        ];
+
         gesture = {
           fingers = 3;
           direction = "horizontal";
@@ -216,6 +248,13 @@ in {
             match.class = "^(firefox)$";
             idle_inhibit = "fullscreen";
           }
+        ]
+        ++ optionals noctalia [
+          {
+            match.class = "^(dev.noctalia.Noctalia)$";
+            float = true;
+            size = "monitor_w*0.5625 monitor_h*0.85";
+          }
         ];
 
         exec_cmd = [
@@ -231,7 +270,10 @@ in {
               function()
                 hl.exec_cmd("corectrl")
                 hl.exec_cmd("polychromatic-tray-applet")
-                hl.exec_cmd("${pkgs.swaybg}/bin/swaybg -i ${outputs.wallpapers.digital-flowers.src} --mode fill")
+                ${
+                optionalString (!noctalia)
+                ''hl.exec_cmd("${pkgs.swaybg}/bin/swaybg -i ${outputs.wallpapers.digital-flowers.src} --mode fill")''
+              }
               end
             '')
           ];
@@ -300,13 +342,13 @@ in {
           {
             _args = [
               "SUPER + CTRL + F1"
-              (mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.procps}/bin/pkill -USR1 waybar\")")
+              (mkLuaInline "hl.dsp.exec_cmd(\"${barToggle}\")")
             ];
           }
           {
             _args = [
               "SUPER + SHIFT + F1"
-              (mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.procps}/bin/pkill waybar && waybar\")")
+              (mkLuaInline "hl.dsp.exec_cmd(\"${configReload}\")")
             ];
           }
 
@@ -473,50 +515,56 @@ in {
 
           # Media keys
           {
-            _args = [ "XF86AudioRaiseVolume" (mkLuaInline "hl.dsp.exec_cmd(\"pamixer -u && pamixer -i 5\")") ];
+            _args = [ "XF86AudioRaiseVolume" (mkLuaInline "hl.dsp.exec_cmd(\"${volumeUp}\")") ];
           }
           {
-            _args = [ "XF86AudioLowerVolume" (mkLuaInline "hl.dsp.exec_cmd(\"pamixer -u && pamixer -d 5\")") ];
+            _args = [ "XF86AudioLowerVolume" (mkLuaInline "hl.dsp.exec_cmd(\"${volumeDown}\")") ];
           }
           {
-            _args = [ "XF86AudioMute" (mkLuaInline "hl.dsp.exec_cmd(\"pamixer -t\")") ];
+            _args = [ "XF86AudioMute" (mkLuaInline "hl.dsp.exec_cmd(\"${volumeMute}\")") ];
           }
           {
-            _args = [ "XF86MonBrightnessUp" (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl s +5%\")") ];
+            _args = [ "XF86MonBrightnessUp" (mkLuaInline "hl.dsp.exec_cmd(\"${brightnessUp}\")") ];
           }
           {
-            _args = [ "XF86MonBrightnessDown" (mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl s 5%-\")") ];
+            _args = [ "XF86MonBrightnessDown" (mkLuaInline "hl.dsp.exec_cmd(\"${brightnessDown}\")") ];
           }
 
           # Launchers
           {
-            _args = [ "SUPER + d" (mkLuaInline "hl.dsp.exec_cmd(\"rofi -no-lazy-grab -show drun -modi run,drun,window -theme $HOME/.config/rofi/themes/launcher\")") ];
+            _args = [ "SUPER + d" (mkLuaInline "hl.dsp.exec_cmd(\"${launcher}\")") ];
           }
           {
-            _args = [ "SUPER + SHIFT + q" (mkLuaInline "hl.dsp.exec_cmd(\"rofi-powermenu\")") ];
+            _args = [ "SUPER + SHIFT + q" (mkLuaInline "hl.dsp.exec_cmd(\"${powerMenu}\")") ];
           }
           {
-            _args = [ "SUPER + comma" (mkLuaInline "hl.dsp.exec_cmd(\"cliphist list | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/themes/clipboard | cliphist decode | wl-copy\")") ];
+            _args = [ "SUPER + comma" (mkLuaInline "hl.dsp.exec_cmd(\"${clipboard}\")") ];
           }
           {
-            _args = [ "SUPER + slash" (mkLuaInline "hl.dsp.exec_cmd(\"rofi -show emoji -modi emoji -theme $HOME/.config/rofi/themes/emoji\")") ];
+            _args = [ "SUPER + slash" (mkLuaInline "hl.dsp.exec_cmd(\"${emoji}\")") ];
           }
           {
             _args = [ "SUPER + p" (mkLuaInline "hl.dsp.exec_cmd(\"rofi-rbw\")") ];
           }
+          {
+            _args = [ "ALT + Tab" (mkLuaInline "hl.dsp.exec_cmd(\"${windowSwitcher}\")") ];
+          }
+          {
+            _args = [ "ALT + SHIFT + Tab" (mkLuaInline "hl.dsp.exec_cmd(\"${windowSwitcherReverse}\")") ];
+          }
 
           # Screenshots
           {
-            _args = [ "Print" (mkLuaInline "hl.dsp.exec_cmd(\"grimshot --notify copy\")") ];
+            _args = [ "Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotFullCopy}\")") ];
           }
           {
-            _args = [ "SHIFT + Print" (mkLuaInline "hl.dsp.exec_cmd(\"grimshot --notify save\")") ];
+            _args = [ "SHIFT + Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotFullSave}\")") ];
           }
           {
-            _args = [ "SUPER + Print" (mkLuaInline "hl.dsp.exec_cmd(\"grimshot --notify copy area\")") ];
+            _args = [ "SUPER + Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotAreaCopy}\")") ];
           }
           {
-            _args = [ "SUPER + SHIFT + Print" (mkLuaInline "hl.dsp.exec_cmd(\"grimshot --notify save area\")") ];
+            _args = [ "SUPER + SHIFT + Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotAreaSave}\")") ];
           }
 
           # Apps
@@ -560,14 +608,6 @@ in {
       config = {
         common.default = ["*"];
         hyprland.default = ["gtk" "hyprland"];
-      };
-    };
-
-    mario.modules = {
-      apps.dunst.enable = true;
-      wayland = {
-        locker.enable = true;
-        waybar.enable = true;
       };
     };
   };

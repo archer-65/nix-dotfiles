@@ -15,27 +15,29 @@ in {
       type = with types; listOf (enum ["sway" "hyprland" ""]);
       example = ["sway"];
     };
+
+    shell = mkOption {
+      description = "Shell stack providing the bar, launcher, notifications, lock/idle, clipboard and screenshot chrome";
+      type = types.enum ["classic" "noctalia"];
+      default = "classic";
+      example = "noctalia";
+    };
+
+    commands = mkOption {
+      description = "Shell commands used by compositor keybindings, provided by the active shell profile";
+      type = types.attrsOf types.str;
+    };
   };
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
-      wl-clipboard
+      wl-clipboard-rs
       wtype
       grim
       slurp
       sway-contrib.grimshot
       swaybg
     ];
-
-    services.cliphist = {
-      enable = true;
-      allowImages = true;
-    };
-
-    services.wl-clip-persist = {
-      enable = true;
-      clipboardType = "regular";
-    };
 
     home.sessionVariables = {
       GDK_BACKEND = "wayland,x11";

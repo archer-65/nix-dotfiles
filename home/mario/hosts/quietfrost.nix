@@ -29,6 +29,7 @@
     wayland = {
       enable = true;
       wm = ["sway" "hyprland"];
+      shell = "noctalia";
       waybar = {
         temperature = "/sys/class/hwmon/hwmon3/temp1_input";
       };

@@ -6,6 +6,7 @@
 }:
 with lib; let
   cfgWayland = config.mario.modules.wayland;
+  cfgPolkit = config.mario.modules.graphical.polkit;
 
   fonts = with pkgs; [
     # Micro$oft
@@ -56,7 +57,11 @@ with lib; let
     transmission_4-gtk
   ];
 in {
-  config = mkIf (cfgWayland.enable) {
+  options.mario.modules.graphical.polkit = {
+    enable = mkEnableOption "polkit-gnome authentication agent";
+  };
+
+  config = mkIf cfgWayland.enable {
     home.packages =
       desktop
       ++ files
@@ -67,21 +72,19 @@ in {
 
     fonts.fontconfig.enable = true;
 
-    systemd.user.services = {
-      polkit = {
-        Unit = {
-          Description = "polkit-gnome";
-          Documentation = ["man:polkit(8)"];
-          PartOf = ["graphical-session.target"];
-        };
-        Service = {
-          Type = "simple";
-          ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-          RestartSec = 3;
-          Restart = "always";
-        };
-        Install = {WantedBy = ["graphical-session.target"];};
+    systemd.user.services.polkit = mkIf cfgPolkit.enable {
+      Unit = {
+        Description = "polkit-gnome";
+        Documentation = ["man:polkit(8)"];
+        PartOf = ["graphical-session.target"];
       };
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+        RestartSec = 3;
+        Restart = "always";
+      };
+      Install = {WantedBy = ["graphical-session.target"];};
     };
   };
 }
