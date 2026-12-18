@@ -31,6 +31,7 @@
 
     services = {
       printing.enable = true;
+      tailscale.enable = true;
     };
 
     graphical.wayland.enable = true;
