@@ -11,7 +11,7 @@ in {
     enable = mkEnableOption "greetd configuration";
     greeter = mkOption {
       type = types.enum ["tuigreet" "noctalia"];
-      default = "tuigreet";
+      default = "noctalia";
       description = "Login greeter to run under greetd";
     };
     noctaliaSyncUsers = mkOption {
