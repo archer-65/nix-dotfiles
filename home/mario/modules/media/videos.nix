@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 with lib; let
@@ -17,7 +18,13 @@ in {
         profile = "gpu-hq";
         hwdec = "auto";
         gpu-context = "auto";
+        osc = false; # replaced by ModernZ
       };
+      scripts = [pkgs.mpvScripts.modernz];
     };
+
+    # Native host for the ff2mpv Firefox extension, which is installed by hand
+    programs.firefox.nativeMessagingHosts =
+      mkIf config.mario.modules.browsers.firefox.enable [pkgs.ff2mpv];
   };
 }
