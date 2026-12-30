@@ -7,8 +7,9 @@
 ;;; Code:
 
 (setup flymake
-  ;; Dumb `flymake' made me crash for this
-  (add-to-list 'elisp-flymake-byte-compile-load-path load-path)
+  ;; Per buffer, so that packages activated later by Elpaca are included
+  (:with-mode emacs-lisp-mode
+    (:local-set elisp-flymake-byte-compile-load-path (cons "./" load-path)))
 
   (setopt flymake-fringe-indicator-position 'left-fringe
            flymake-suppress-zero-counters t

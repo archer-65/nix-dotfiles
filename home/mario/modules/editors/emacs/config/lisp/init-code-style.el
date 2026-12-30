@@ -36,7 +36,9 @@
 
   (:when-loaded
     (add-to-list 'apheleia-formatters '(alejandra "alejandra" "--quiet" "-"))
-    (add-to-list 'apheleia-formatters '(yamlfmt "yamlfmt" "-in"))
+    ;; yamlfmt deletes blank lines unless told otherwise.
+    (add-to-list 'apheleia-formatters
+                 '(yamlfmt "yamlfmt" "-in" "-formatter" "retain_line_breaks_single=true"))
     ;; Flags make shfmt ignore .editorconfig, so pass them only without one.
     (add-to-list 'apheleia-formatters
                  '(archer-shfmt

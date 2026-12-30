@@ -133,11 +133,21 @@
          :schemas (kubernetes ["k8s/**/*.yaml" "kubernetes/**/*.yaml" "manifests/**/*.yaml"])
          :kubernetesCRDStore (:enable t)))))
 
-  (:with-after (cape yasnippet)
-    (:local-set completion-at-point-functions (list (cape-capf-super
-                                                     #'eglot-completion-at-point
-                                                     #'yasnippet-capf
-                                                     #'cape-file))))
+  ;; This hook also runs when Eglot stops managing the buffer
+  (defun archer-eglot-setup-capf ()
+    "Use the combined completion while Eglot manages the buffer."
+    (unless (fboundp 'archer-eglot-capf)
+      (defalias 'archer-eglot-capf
+        (cape-capf-super #'eglot-completion-at-point
+                         #'yasnippet-capf
+                         #'cape-file)))
+    (if (eglot-managed-p)
+        (progn
+          (remove-hook 'completion-at-point-functions #'eglot-completion-at-point t)
+          (add-hook 'completion-at-point-functions #'archer-eglot-capf nil t))
+      (remove-hook 'completion-at-point-functions #'archer-eglot-capf t)))
+  (:with-hook eglot-managed-mode-hook
+    (:hook archer-eglot-setup-capf))
 
   ;; WIP: Test cache busting feature of cape
   (:with-after (cape)

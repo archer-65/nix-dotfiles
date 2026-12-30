@@ -477,7 +477,7 @@ Common Git operations are easy to execute quickly using _Magit_'s command panel 
 
 ** Code style
 
-[[https://github.com/lassik/emacs-format-all-the-code][Format-all-the-code]] lets you auto-format source code in many languages. It is very nice, you need only the formatters installed on your system.
+[[https://github.com/radian-software/apheleia][Apheleia]] formats source code on save, without moving the cursor. It only runs for the languages listed in the configuration, and needs their formatters installed on your system.
 
 [[https://github.com/glasserc/ethan-wspace][Ethan-wspace]] is a nice package to avoid useless/horrible extra whitespaces.
 
