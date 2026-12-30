@@ -7,14 +7,49 @@
 
 ;;; Code:
 
-(setup format-all
+(setup apheleia
   (:pkg t)
   (:hide-mode)
-  (:hook-into prog-mode)
-  (keymap-global-set "<f1>" 'format-all-buffer))
+
+  ;; Replace the default list, so that only these modes are formatted on save.
+  (setopt apheleia-mode-alist
+          '((nix-mode . alejandra)
+            (nix-ts-mode . alejandra)
+            (rust-mode . rustfmt)
+            (rust-ts-mode . rustfmt)
+            (terraform-mode . terraform)
+            (python-base-mode . ruff)
+            (js-base-mode . prettier-javascript)
+            (json-mode . prettier-json)
+            (js-json-mode . prettier-json)
+            (json-ts-mode . prettier-json)
+            (typescript-ts-mode . prettier-typescript)
+            (tsx-ts-mode . prettier-typescript)
+            (css-base-mode . prettier-css)
+            (scss-mode . prettier-scss)
+            (sh-base-mode . archer-shfmt)
+            (yaml-mode . yamlfmt)
+            (yaml-ts-mode . yamlfmt)
+            (emacs-lisp-mode . lisp-indent))
+          ;; Otherwise `js-indent-level' overrides the project's Prettier config.
+          apheleia-formatters-respect-indent-level nil)
+
+  (:when-loaded
+    (add-to-list 'apheleia-formatters '(alejandra "alejandra" "--quiet" "-"))
+    (add-to-list 'apheleia-formatters '(yamlfmt "yamlfmt" "-in"))
+    ;; Flags make shfmt ignore .editorconfig, so pass them only without one.
+    (add-to-list 'apheleia-formatters
+                 '(archer-shfmt
+                   "shfmt" "-filename" filepath
+                   (unless (locate-dominating-file default-directory ".editorconfig")
+                     (list "-i" (if indent-tabs-mode "0" (number-to-string sh-basic-offset))))
+                   "-")))
+
+  (keymap-global-set "<f1>" 'apheleia-format-buffer)
+  (apheleia-global-mode 1))
 
 (setup editorconfig
-  (:pkg t)
+  (:pkg (:built-in t))
   (:hide-mode)
   (editorconfig-mode 1))
 

@@ -19,6 +19,8 @@ in {
       home.packages = with pkgs; [
         hack-font
 
+        shfmt # format on save
+
         hunspell
         hunspellDicts.it_IT
         hunspellDicts.en_US

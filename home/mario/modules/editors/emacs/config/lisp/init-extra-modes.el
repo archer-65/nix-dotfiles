@@ -24,7 +24,7 @@
 
 (setup rustic
   (:pkg t)
-  (setopt rustic-format-on-save nil ; There's `format-all-mode'
+  (setopt rustic-format-on-save nil ; There's `apheleia-mode'
           rustic-lsp-client archer-lsp-client))
 
 (setup terraform-mode
