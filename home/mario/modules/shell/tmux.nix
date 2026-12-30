@@ -30,6 +30,10 @@ in {
 
       extraConfig = ''
         set -ga terminal-overrides ",alacritty*:Tc"
+        # Coloured underlines
+        set -as terminal-features ",alacritty*:usstyle"
+        # Modified keys such as Shift+Enter; needs the bindings in alacritty.nix
+        set -s extended-keys on
         # Claude Code falls back to 256 colours inside tmux without this
         set-environment -g CLAUDE_CODE_TMUX_TRUECOLOR 1
 

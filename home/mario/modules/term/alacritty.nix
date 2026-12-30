@@ -61,6 +61,24 @@ in {
           inherit size;
         };
 
+        # tmux asks for modified keys with modifyOtherKeys, which Alacritty
+        # ignores, and misreads Escape in the Kitty protocol. Send these two
+        # directly, only in the alternate screen so shell prompts are unaffected.
+        keyboard.bindings = [
+          {
+            key = "Return";
+            mods = "Shift";
+            mode = "Alt";
+            chars = builtins.fromJSON ''"\u001b[13;2u"'';
+          }
+          {
+            key = "Return";
+            mods = "Control";
+            mode = "Alt";
+            chars = builtins.fromJSON ''"\u001b[13;5u"'';
+          }
+        ];
+
         selection.save_to_clipboard = true;
         general.live_config_reload = true;
       };
