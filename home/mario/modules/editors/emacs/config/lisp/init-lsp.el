@@ -122,13 +122,13 @@
     ; NOTE: Consider moving this somewhere else, splitting the config in multiple parts
     (setq-default
      eglot-workspace-configuration
-     '(:redhat (:telemetry (:enabled nil))
+     '(:redhat (:telemetry (:enabled :json-false))
        ; NOTE: Also consider https://github.com/tepea-code/yaml-schema-router
        :yaml
         (:completion t
          :hover t
          :validate t
-         :format (:enable nil)
+         :format (:enable :json-false)
          :schemaStore (:enable t)
          :schemas (kubernetes ["k8s/**/*.yaml" "kubernetes/**/*.yaml" "manifests/**/*.yaml"])
          :kubernetesCRDStore (:enable t)))))
@@ -136,7 +136,7 @@
   (:with-after (cape yasnippet)
     (:local-set completion-at-point-functions (list (cape-capf-super
                                                      #'eglot-completion-at-point
-                                                     #'cape-yasnippet
+                                                     #'yasnippet-capf
                                                      #'cape-file))))
 
   ;; WIP: Test cache busting feature of cape

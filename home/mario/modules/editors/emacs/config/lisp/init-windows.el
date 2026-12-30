@@ -63,7 +63,8 @@
 (setup ace-window
   (:pkg t)
   (keymap-global-set "M-o" 'ace-window)
-  (keymap-global-set "M-O" 'ace-swap-window)
+  ;; Not "M-O": terminals send it as the prefix of arrow keys (ESC O A).
+  (keymap-global-set "C-x O" 'ace-swap-window)
   (setopt aw-scope 'frame
           aw-dispatch-always t
           aw-minibuffer-flag t))

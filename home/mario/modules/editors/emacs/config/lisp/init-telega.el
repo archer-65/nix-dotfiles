@@ -9,6 +9,8 @@
 ;;; Code:
 
 (setup telega
+  ;; Only when Nix supplies it (`telega.enable'), never through Elpaca.
+  (:disable (not (locate-library "telega" nil (get 'load-path 'initial-value))))
   (:pkg (:built-in 'prefer))
 
   (:autoload telega)

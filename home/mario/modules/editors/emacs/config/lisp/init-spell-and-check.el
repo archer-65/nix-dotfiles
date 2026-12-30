@@ -16,7 +16,8 @@
            flymake-no-changes-timeout 0.3
            flymake-start-on-save-buffer t
            flymake-proc-compilation-prevents-syntax-check t
-           flymake-wrap-around nil)
+           flymake-wrap-around nil
+           flymake-show-diagnostics-at-end-of-line 'short)
 
   (setopt flymake-mode-line-format
            '("" flymake-mode-line-exception flymake-mode-line-counters))

@@ -21,7 +21,7 @@
 (setup yasnippet-capf
   (:pkg t)
   (:load-after cape)
-  (keymap-global-set "C-c p y" 'cape-yasnippet))
+  (keymap-global-set "C-c p y" 'yasnippet-capf))
 
 (provide 'init-snippets)
 ;;; init-snippets.el ends here

@@ -9,6 +9,9 @@
 (setup envrc
   (:pkg t)
   (:needs "direnv")
+  ;; Wait briefly so fast environments are ready for mode hooks, then let slow
+  ;; ones finish in the background.  Opening a file can wait twice this long.
+  (setopt envrc-async 0.5)
   (:with-hook after-init-hook
     (:hook envrc-global-mode)))
 

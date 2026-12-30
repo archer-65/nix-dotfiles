@@ -7,7 +7,7 @@
 ;;; Code:
 
 (setup which-key
-  (:pkg t)
+  (:pkg (:built-in t))
   (:hide-mode)
   (setopt which-key-idle-delay 0.2)
   (which-key-mode 1))
