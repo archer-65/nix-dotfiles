@@ -21,6 +21,7 @@ in {
         gettext # envsubst
         just
         jq
+        rclone
         rsync
         yq-go
       ];
