@@ -23,6 +23,7 @@ with lib; let
     screenshotFullSave
     screenshotAreaCopy
     screenshotAreaSave
+    screenshotAreaText
     volumeUp
     volumeDown
     volumeMute
@@ -285,6 +286,7 @@ in {
           "Shift+Print" = "exec ${screenshotFullSave}";
           "${mod}+Print" = "exec ${screenshotAreaCopy}";
           "${mod}+Shift+Print" = "exec ${screenshotAreaSave}";
+          "${mod}+Ctrl+Print" = "exec ${screenshotAreaText}";
 
           # Apps
           "${mod}+Return" = "exec ${term}";

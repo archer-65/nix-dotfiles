@@ -30,6 +30,7 @@ in {
       screenshotFullSave = "grimshot --notify save";
       screenshotAreaCopy = "grimshot --notify copy area";
       screenshotAreaSave = "grimshot --notify save area";
+      screenshotAreaText = "grimshot save area - | ${cfg.ocr}/bin/ocr-copy";
 
       volumeUp = "pamixer -u && pamixer -i 5";
       volumeDown = "pamixer -u && pamixer -d 5";

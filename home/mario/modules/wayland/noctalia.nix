@@ -87,6 +87,7 @@ in {
       screenshotFullSave = "${ipc} screenshot-fullscreen --no-annotate --save-to-file --no-copy-to-clipboard";
       screenshotAreaCopy = "${ipc} screenshot-region --no-annotate --copy-to-clipboard --no-save-to-file";
       screenshotAreaSave = "${ipc} screenshot-region --no-annotate --save-to-file --no-copy-to-clipboard";
+      screenshotAreaText = "${ipc} screenshot-region --no-annotate --no-save-to-file --no-copy-to-clipboard --pipe-to-command --pipe-command ${cfg.ocr}/bin/ocr-copy";
 
       volumeUp = "${ipc} volume-up";
       volumeDown = "${ipc} volume-down";

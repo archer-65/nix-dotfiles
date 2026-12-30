@@ -73,6 +73,7 @@ in {
           screenshotFullSave
           screenshotAreaCopy
           screenshotAreaSave
+          screenshotAreaText
           volumeUp
           volumeDown
           volumeMute
@@ -564,6 +565,9 @@ in {
           }
           {
             _args = [ "SUPER + SHIFT + Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotAreaSave}\")") ];
+          }
+          {
+            _args = [ "SUPER + CTRL + Print" (mkLuaInline "hl.dsp.exec_cmd(\"${screenshotAreaText}\")") ];
           }
 
           # Apps
