@@ -30,6 +30,8 @@ in {
 
       extraConfig = ''
         set -ga terminal-overrides ",alacritty*:Tc"
+        # Claude Code falls back to 256 colours inside tmux without this
+        set-environment -g CLAUDE_CODE_TMUX_TRUECOLOR 1
 
         unbind %
         bind | split-window -h
