@@ -133,127 +133,127 @@ To improve."
   (:autoload notmuch notmuch-mua-new-mail)
   ;; UI
   (setopt notmuch-show-logo t
-           notmuch-column-control 0.5
-           notmuch-hello-auto-refresh t
-           notmuch-hello-recent-searches-max 15
-           notmuch-hello-thousands-separator "."
-           notmuch-show-all-tags-list t
-           notmuch-hello-insert-footer t
-           notmuch-hello-sections
-           '(notmuch-hello-insert-header
-             notmuch-hello-insert-saved-searches
-             notmuch-hello-insert-search
-             notmuch-hello-insert-recent-searches
-             notmuch-hello-insert-alltags))
+          notmuch-column-control 0.5
+          notmuch-hello-auto-refresh t
+          notmuch-hello-recent-searches-max 15
+          notmuch-hello-thousands-separator "."
+          notmuch-show-all-tags-list t
+          notmuch-hello-insert-footer t
+          notmuch-hello-sections
+          '(notmuch-hello-insert-header
+            notmuch-hello-insert-saved-searches
+            notmuch-hello-insert-search
+            notmuch-hello-insert-recent-searches
+            notmuch-hello-insert-alltags))
   ;; Search
   (setopt notmuch-search-oldest-first nil
-           notmuch-show-empty-saved-searches t
-           notmuch-search-result-format
-           '(("date" . "%12s ")
-             ("count" . "%-7s ")
-             ("authors" . "%-20s ")
-             ("subject" . "%80s ")
-             ("tags" . "[%s]"))
-           notmuch-tree-result-format
-           '(("date" . "%12s  ")
-             ("authors" . "%-20s")
-             ((("tree" . "%s")
-               ("subject" . "%s"))
-              . " %-80s ")
-             ("tags" . "[%s]"))
-           notmuch-search-line-faces
-           '(("unread" . notmuch-search-unread-face)
-             ("flagged" . notmuch-search-flagged-face)))
+          notmuch-show-empty-saved-searches t
+          notmuch-search-result-format
+          '(("date" . "%12s ")
+            ("count" . "%-7s ")
+            ("authors" . "%-20s ")
+            ("subject" . "%80s ")
+            ("tags" . "[%s]"))
+          notmuch-tree-result-format
+          '(("date" . "%12s  ")
+            ("authors" . "%-20s")
+            ((("tree" . "%s")
+              ("subject" . "%s"))
+             . " %-80s ")
+            ("tags" . "[%s]"))
+          notmuch-search-line-faces
+          '(("unread" . notmuch-search-unread-face)
+            ("flagged" . notmuch-search-flagged-face)))
 
   ;; Saved searches
   (setopt notmuch-saved-searches
-           ;; Personal
-           `(( :name "📥 inbox (personal)"
-               :query "tag:inbox and tag:personal"
-               :sort-order newest-first
-               :key ,(kbd "p i"))
-             ( :name "📔 unread (personal)"
-               :query "tag:unread and tag:inbox and tag:personal"
-               :sort-order newest-first
-               :key ,(kbd "p u"))
-             ;; University
-             ( :name "📥 inbox (university)"
-               :query "tag:inbox and tag:university"
-               :sort-order newest-first
-               :key ,(kbd "u i"))
-             ( :name "📔 unread (university)"
-               :query "tag:unread and tag:inbox and tag:university"
-               :sort-order newest-first
-               :key ,(kbd "u u"))))
+          ;; Personal
+          `(( :name "📥 inbox (personal)"
+              :query "tag:inbox and tag:personal"
+              :sort-order newest-first
+              :key ,(kbd "p i"))
+            ( :name "📔 unread (personal)"
+              :query "tag:unread and tag:inbox and tag:personal"
+              :sort-order newest-first
+              :key ,(kbd "p u"))
+            ;; University
+            ( :name "📥 inbox (university)"
+              :query "tag:inbox and tag:university"
+              :sort-order newest-first
+              :key ,(kbd "u i"))
+            ( :name "📔 unread (university)"
+              :query "tag:unread and tag:inbox and tag:university"
+              :sort-order newest-first
+              :key ,(kbd "u u"))))
 
   ;; Tags
   (setopt notmuch-archive-tags archer-notmuch-mark-archive-tags
-           notmuch-message-replied-tags '("+replied")
-           notmuch-message-forwarded-tags '("+forwarded")
-           notmuch-show-mark-read-tags '("-unread")
-           notmuch-draft-tags '("+draft")
-           notmuch-draft-folder "drafts"
-           notmuch-draft-save-plaintext 'ask)
+          notmuch-message-replied-tags '("+replied")
+          notmuch-message-forwarded-tags '("+forwarded")
+          notmuch-show-mark-read-tags '("-unread")
+          notmuch-draft-tags '("+draft")
+          notmuch-draft-folder "drafts"
+          notmuch-draft-save-plaintext 'ask)
 
   ;; Tag formats (with emojis)
   (setopt notmuch-tag-formats
-           '(("unread" (propertize tag 'face 'notmuch-tag-unread))
-             ("flagged" (propertize tag 'face 'notmuch-tag-flagged) ;; Icon is enough
-              (concat "🚩")))
+          '(("unread" (propertize tag 'face 'notmuch-tag-unread))
+            ("flagged" (propertize tag 'face 'notmuch-tag-flagged) ;; Icon is enough
+             (concat "🚩")))
 
-           notmuch-tag-deleted-formats
-           '(("unread" (notmuch-apply-face bare-tag 'notmuch-tag-deleted)
-              (concat "🚫" tag))
-             (".*" (notmuch-apply-face tag 'notmuch-tag-deleted)
-              (concat "🚫" tag)))
+          notmuch-tag-deleted-formats
+          '(("unread" (notmuch-apply-face bare-tag 'notmuch-tag-deleted)
+             (concat "🚫" tag))
+            (".*" (notmuch-apply-face tag 'notmuch-tag-deleted)
+             (concat "🚫" tag)))
 
-           notmuch-tag-added-formats
-           '((".*" (notmuch-apply-face tag 'notmuch-tag-added)
-              (concat "✏️" tag))))
+          notmuch-tag-added-formats
+          '((".*" (notmuch-apply-face tag 'notmuch-tag-added)
+             (concat "✏️" tag))))
 
   ;; Reading
   (setopt notmuch-show-relative-dates t
-           notmuch-show-all-multipart/alternative-parts nil
-           notmuch-show-indent-messages-width 1
-           notmuch-show-indent-multipart t
-           notmuch-show-part-button-default-action 'notmuch-show-view-part
-           notmuch-show-text/html-blocked-images "." ; block everything
-           notmuch-wash-wrap-lines-length 120
-           notmuch-unthreaded-show-out nil
-           notmuch-message-headers '("To" "Cc" "Subject" "Date")
-           notmuch-message-headers-visible t)
+          notmuch-show-all-multipart/alternative-parts nil
+          notmuch-show-indent-messages-width 1
+          notmuch-show-indent-multipart t
+          notmuch-show-part-button-default-action 'notmuch-show-view-part
+          notmuch-show-text/html-blocked-images "." ; block everything
+          notmuch-wash-wrap-lines-length 120
+          notmuch-unthreaded-show-out nil
+          notmuch-message-headers '("To" "Cc" "Subject" "Date")
+          notmuch-message-headers-visible t)
 
   (setopt notmuch-wash-citation-lines-prefix 3
-           notmuch-wash-citation-lines-suffix 3)
+          notmuch-wash-citation-lines-suffix 3)
 
   ;; TODO Composition
   (setopt notmuch-mua-compose-in 'current-window
-           notmuch-mua-hidden-headers nil
-           notmuch-address-command 'internal
-           notmuch-always-prompt-for-sender t
-           notmuch-mua-cite-function 'message-cite-original
-           notmuch-mua-reply-insert-header-p-function 'notmuch-show-reply-insert-header-p-never
-           notmuch-mua-user-agent-function nil
-           notmuch-maildir-use-notmuch-insert t
-           notmuch-crypto-process-mime t
-           notmuch-crypto-get-keys-asynchronously t
-           notmuch-mua-attachment-regexp   ; see `notmuch-mua-send-hook'
-           (concat "\\b\\(attache\?ment\\|attached\\|attach\\|"
-                   "pi[èe]ce\s+jointe?\\)\\b"))
+          notmuch-mua-hidden-headers nil
+          notmuch-address-command 'internal
+          notmuch-always-prompt-for-sender t
+          notmuch-mua-cite-function 'message-cite-original
+          notmuch-mua-reply-insert-header-p-function 'notmuch-show-reply-insert-header-p-never
+          notmuch-mua-user-agent-function nil
+          notmuch-maildir-use-notmuch-insert t
+          notmuch-crypto-process-mime t
+          notmuch-crypto-get-keys-asynchronously t
+          notmuch-mua-attachment-regexp   ; see `notmuch-mua-send-hook'
+          (concat "\\b\\(attache\?ment\\|attached\\|attach\\|"
+                  "pi[èe]ce\s+jointe?\\)\\b"))
 
   ;; Tagging keys
   (setopt notmuch-tagging-keys
-           `((,(kbd "d") archer-notmuch-mark-delete-tags "⛔ Mark for deletion")
-             (,(kbd "a") archer-notmuch-mark-archive-tags "📫 Mark to archive")
-             (,(kbd "f") archer-notmuch-mark-flag-tags "🚩 Flag as important")
-             (,(kbd "s") archer-notmuch-mark-spam-tags "⚠️ Mark as spam")
-             (,(kbd "r") ("-unread") "✅ Mark as read")
-             (,(kbd "u") ("+unread") "📔 Mark as unread")))
+          `((,(kbd "d") archer-notmuch-mark-delete-tags "⛔ Mark for deletion")
+            (,(kbd "a") archer-notmuch-mark-archive-tags "📫 Mark to archive")
+            (,(kbd "f") archer-notmuch-mark-flag-tags "🚩 Flag as important")
+            (,(kbd "s") archer-notmuch-mark-spam-tags "⚠️ Mark as spam")
+            (,(kbd "r") ("-unread") "✅ Mark as read")
+            (,(kbd "u") ("+unread") "📔 Mark as unread")))
 
   ;; Identities
   (setopt notmuch-identies '("mario.liguori.056@gmail.com" "mario.liguori6@studenti.unina.it")
-           notmuch-fcc-dirs '(("mario.liguori.056@gmail.com" . "gmail +personal +sent")
-                              ("mario.liguori6@studenti.unina.it" . "unina/sent +university +sent")))
+          notmuch-fcc-dirs '(("mario.liguori.056@gmail.com" . "gmail +personal +sent")
+                             ("mario.liguori6@studenti.unina.it" . "unina/sent +university +sent")))
 
   ;; Other cosmetic formatting
   (add-to-list 'notmuch-tag-formats '("encrypted" (concat tag "🔒")))
@@ -293,15 +293,15 @@ To improve."
 
 (setup sendmail
   (setopt send-mail-function 'sendmail-send-it
-           mail-specify-envelope-from t
-           message-sendmail-envelope-from 'header
-           mail-envelope-from 'header)
+          mail-specify-envelope-from t
+          message-sendmail-envelope-from 'header
+          mail-envelope-from 'header)
   (:with-hook message-send-hook
     (:hook archer-lieer-sendmail)))
 
 (setup message
   (setopt message-cite-style 'message-cite-style-gmail
-           message-citation-line-function 'message-insert-formatted-citation-line))
+          message-citation-line-function 'message-insert-formatted-citation-line))
 
 (provide 'init-mail)
 ;;; init-mail.el ends here

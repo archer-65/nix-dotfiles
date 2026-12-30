@@ -12,8 +12,8 @@
   (:autoload vterm vterm-other-window)
 
   (setopt vterm-buffer-name-string "vterm: %s"
-           vterm-max-scrollback 5000
-           vterm-kill-buffer-on-exit t))
+          vterm-max-scrollback 5000
+          vterm-kill-buffer-on-exit t))
 
 (setup multi-vterm
   (:pkg t)

@@ -70,14 +70,14 @@
   ;; preview for `consult-register', `consult-register-load',
   ;; `consult-register-store' and the Emacs built-ins.
   (setopt register-preview-delay 0
-           register-preview-function #'consult-register-format)
+          register-preview-function #'consult-register-format)
 
   ;; Optionally configure the narrowing key.
   (setopt consult-narrow-key "<")
 
   ;; Use Consult to select xref locations with preview
   (setopt xref-show-xrefs-function #'consult-xref
-           xref-show-definitions-function #'consult-xref)
+          xref-show-definitions-function #'consult-xref)
 
   ;; Optionally configure preview. The default value
   ;; is 'any, such that any key triggers the preview.

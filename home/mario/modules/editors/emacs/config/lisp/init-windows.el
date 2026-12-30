@@ -34,12 +34,12 @@
 (setup beframe
   (:pkg t)
   (setopt beframe-functions-in-frames '(project-prompt-project-dir)
-           beframe-global-buffers '("*scratch*"
-                                    "*Messages"
-                                    "*Async-native-compile-log*"
-                                    "*straight-byte-compilation*"
-                                    "*straight-process*"
-                                    "*dashboard*"))
+          beframe-global-buffers '("*scratch*"
+                                   "*Messages"
+                                   "*Async-native-compile-log*"
+                                   "*straight-byte-compilation*"
+                                   "*straight-process*"
+                                   "*dashboard*"))
 
   (:with-after consult
     (defface beframe-buffer
@@ -73,11 +73,11 @@
   (:pkg t)
   (keymap-global-set "M-g j" 'avy-goto-char-timer)
   (setopt avy-all-windows nil   ;; only current
-           avy-all-windows-alt t ;; all windows with C-u
-           avy-single-candidate-jump t
-           avy-case-fold-search nil
-           avy-timeout-seconds 0.5
-           avy-style 'pre))
+          avy-all-windows-alt t ;; all windows with C-u
+          avy-single-candidate-jump t
+          avy-case-fold-search nil
+          avy-timeout-seconds 0.5
+          avy-style 'pre))
 
 (provide 'init-windows)
 ;;; init-windows.el ends here

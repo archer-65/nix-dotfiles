@@ -18,26 +18,26 @@
 (setup fontaine
   (:pkg t)
   (setopt x-underline-at-descent-line nil
-           use-default-font-for-symbols t)
+          use-default-font-for-symbols t)
 
   (unless (version< emacs-version "28")
     (setq-default text-scale-remap-header-line t))
 
   (setopt archer-font-height (pcase (system-name)
-                                ("quietfrost" 140)
-                                ("mate" 140)
-                                (_ 140)))
+                               ("quietfrost" 140)
+                               ("mate" 140)
+                               (_ 140)))
 
 
   ;; TODO: fix this, the state is not re-stored correctly.
-  ; (setopt fontaine-latest-state-file (locate-user-emacs-file "var/fontaine-state.eld"))
+                                        ; (setopt fontaine-latest-state-file (locate-user-emacs-file "var/fontaine-state.eld"))
 
   (setopt fontaine-presets
-           `((victor
-              :default-family "VictorMono Nerd Font"
-              :default-height ,archer-font-height
+          `((victor
+             :default-family "VictorMono Nerd Font"
+             :default-height ,archer-font-height
 
-              :variable-pitch-family "VictorMono Nerd Font")))
+             :variable-pitch-family "VictorMono Nerd Font")))
 
   (fontaine-set-preset (or (fontaine-restore-latest-preset) 'victor))
 

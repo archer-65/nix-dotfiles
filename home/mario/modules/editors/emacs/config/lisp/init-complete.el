@@ -65,13 +65,13 @@
               vertico-unobtrusive)
 
   (setopt vertico-scroll-margin 0
-           vertico-count 12
-           vertico-resize t
-           vertico-cycle t)
+          vertico-count 12
+          vertico-resize t
+          vertico-cycle t)
 
   (:with-map vertico-map
     (:bind
-      "<escape>" #'minibuffer-keyboard-quit))
+     "<escape>" #'minibuffer-keyboard-quit))
 
   (advice-add #'vertico--format-candidate :around
               (lambda (orig cand prefix suffix index _start)
@@ -89,15 +89,15 @@
            (seq-remove (lambda (x) (string-suffix-p "/" x)) files)))
 
   (setopt vertico-multiform-commands
-           '((dired (vertico-sort-function . sort-directories-first))))
+          '((dired (vertico-sort-function . sort-directories-first))))
 
   (setopt vertico-multiform-categories
-           '(
-             ;; (consult-grep buffer)
-             ;; (consult-ripgrep buffer)
-             ;; (consult-git-grep buffer)
-             ;; (consult-find buffer)
-             (file (vertico-sort-function . sort-directories-first))))
+          '(
+            ;; (consult-grep buffer)
+            ;; (consult-ripgrep buffer)
+            ;; (consult-git-grep buffer)
+            ;; (consult-find buffer)
+            (file (vertico-sort-function . sort-directories-first))))
 
   ;; This works with `file-name-shadow-mode'.  When you are in a
   ;; sub-directory and use, say, `find-file' to go to your home '~/' or
@@ -119,16 +119,16 @@
   (:load-after vertico)
   (:with-map minibuffer-local-map
     (:bind
-      "M-A" marginalia-cycle))
+     "M-A" marginalia-cycle))
   (marginalia-mode 1))
 
 ;; TODO: Remove fork when https://github.com/iyefrat/all-the-icons-completion/pull/33 is merged
 ;; TODO: Then, remove direct reference to GitHub when on MELPA
 (setup all-the-icons-completion
   (:pkg (:host github :repo "iyefrat/all-the-icons-completion"
-                  :remotes ("fork"
-                            :repo "maxecharel/all-the-icons-completion"
-                            :branch "contrib")))
+               :remotes ("fork"
+                         :repo "maxecharel/all-the-icons-completion"
+                         :branch "contrib")))
   (:with-after (all-the-icons marginalia)
     (all-the-icons-completion-mode 1)
     (:with-mode marginalia-mode
@@ -170,18 +170,18 @@
       (cons 'orderless-flex (substring pattern 0 -1)))))
 
   (setopt completion-styles '(orderless basic)
-           orderless-component-separator 'orderless-escapable-split-on-space
-           completion-category-defaults nil)
+          orderless-component-separator 'orderless-escapable-split-on-space
+          completion-category-defaults nil)
 
   (setopt orderless-style-dispatchers
-           '(archer-orderless-literal-dispatcher
-             archer-orderless-without-literal-dispatcher
-             archer-orderless-initialism-dispatcher
-             archer-orderless-flex-dispatcher))
+          '(archer-orderless-literal-dispatcher
+            archer-orderless-without-literal-dispatcher
+            archer-orderless-initialism-dispatcher
+            archer-orderless-flex-dispatcher))
 
   (setopt completion-category-overrides
-           '((file (styles . (partial-completion basic orderless)))
-             (project-file (styles . (partial-completion basic orderless))))))
+          '((file (styles . (partial-completion basic orderless)))
+            (project-file (styles . (partial-completion basic orderless))))))
 
 (provide 'init-complete)
 ;;; init-complete.el ends here

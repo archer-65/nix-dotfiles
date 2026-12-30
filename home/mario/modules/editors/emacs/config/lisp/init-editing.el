@@ -61,8 +61,8 @@
 
   ;; Preferences
   (setopt display-line-numbers-type 'relative
-           display-line-numbers-width-start nil
-           display-line-numbers-grow-only t)
+          display-line-numbers-width-start nil
+          display-line-numbers-grow-only t)
 
   ;; Hooks
   (:with-hook (prog-mode-hook text-mode-hook conf-mode-hook)
@@ -113,7 +113,7 @@
 (setup ultra-scroll
   (:pkg (:host github :repo "jdtsmith/ultra-scroll"))
   (setopt scroll-conservatively 101
-           scroll-margin 0)
+          scroll-margin 0)
   (:when-loaded
     (ultra-scroll-mode 1)))
 
@@ -140,16 +140,16 @@
 
 (setup paren
   (setopt show-paren-style 'parenthesis
-           show-paren-when-point-in-periphery t
-           show-paren-when-point-inside-paren nil)
+          show-paren-when-point-in-periphery t
+          show-paren-when-point-inside-paren nil)
   (show-paren-mode 1))
 
 (setup selection
   (setopt save-interprogram-paste-before-kill t
-           kill-do-not-save-duplicates t
-           kill-whole-line t
-           select-enable-clipboard t
-           select-enable-primary t))
+          kill-do-not-save-duplicates t
+          kill-whole-line t
+          select-enable-clipboard t
+          select-enable-primary t))
 
 (setup (:require delsel)
   (:hide-mode delete-selection)
@@ -169,7 +169,7 @@
 (setup (:require autorevert)
   (:hide-mode auto-revert)
   (setopt auto-revert-verbose t
-           global-auto-revert-non-file-buffers t)
+          global-auto-revert-non-file-buffers t)
   (:with-hook after-init-hook
     (:hook global-auto-revert-mode)))
 

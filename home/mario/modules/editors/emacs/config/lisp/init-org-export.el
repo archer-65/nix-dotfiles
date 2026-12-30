@@ -12,20 +12,20 @@
 (setup ox-latex
   (:load-after ox)
   (setopt org-latex-toc-command "\\tableofcontents \\clearpage"  ; Newpage after TOC
-           ;; Enable listings
-           org-latex-listings t
-           ;; Previewing LaTeX fragments in org mode, default changed for bad quality.
-           org-latex-create-formula-image-program 'imagemagick
-           ;; Using minted for tables
-           org-latex-listings 'minted
-           org-latex-packages-alist '(("" "minted"))
-           org-latex-minted-options '(("breaklines" "true")
-                                      ("breakanywhere" "true"))
-           ;; PDF process
-           ;; '("latexmk -pdflatex='pdflatex -interaction nonstopmode' -pdf -bibtex -f %f")
-           org-latex-pdf-process '("pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"
-                                   "pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"
-                                   "pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"))
+          ;; Enable listings
+          org-latex-listings t
+          ;; Previewing LaTeX fragments in org mode, default changed for bad quality.
+          org-latex-create-formula-image-program 'imagemagick
+          ;; Using minted for tables
+          org-latex-listings 'minted
+          org-latex-packages-alist '(("" "minted"))
+          org-latex-minted-options '(("breaklines" "true")
+                                     ("breakanywhere" "true"))
+          ;; PDF process
+          ;; '("latexmk -pdflatex='pdflatex -interaction nonstopmode' -pdf -bibtex -f %f")
+          org-latex-pdf-process '("pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"
+                                  "pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"
+                                  "pdflatex --shell-escape -interaction nonstopmode -output-directory %o %f"))
 
   ;; (add-to-list 'org-latex-listings-langs '(yaml "yaml"))
   ;; (add-to-list 'org-latex-listings-langs '(groovy "groovy"))

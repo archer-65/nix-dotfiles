@@ -60,24 +60,24 @@
       (add-hook 'lsp-completion-mode-hook #'archer-lsp-mode-setup-completion)))
 
   (setopt lsp-keymap-prefix "C-c l"
-           lsp-keep-workspace-alive nil
-           lsp-auto-guess-root nil
-           lsp-log-io nil
-           lsp-restart 'auto-restart
-           lsp-enable-symbol-highlighting t
-           lsp-enable-on-type-formatting t
-           lsp-signature-auto-activate nil
-           lsp-signature-render-documentation t
-           lsp-modeline-code-actions-enable nil
-           lsp-modeline-diagnostics-enable nil
-           lsp-headerline-breadcrumb-enable t
-           lsp-semantic-tokens-enable nil
-           lsp-eldoc-render-all t
-           lsp-idle-delay 0.5
-           lsp-enable-snippet t
-           lsp-enable-folding nil
-           lsp-enable-imenu t
-           lsp-eldoc-hook '(lsp-hover))
+          lsp-keep-workspace-alive nil
+          lsp-auto-guess-root nil
+          lsp-log-io nil
+          lsp-restart 'auto-restart
+          lsp-enable-symbol-highlighting t
+          lsp-enable-on-type-formatting t
+          lsp-signature-auto-activate nil
+          lsp-signature-render-documentation t
+          lsp-modeline-code-actions-enable nil
+          lsp-modeline-diagnostics-enable nil
+          lsp-headerline-breadcrumb-enable t
+          lsp-semantic-tokens-enable nil
+          lsp-eldoc-render-all t
+          lsp-idle-delay 0.5
+          lsp-enable-snippet t
+          lsp-enable-folding nil
+          lsp-enable-imenu t
+          lsp-eldoc-hook '(lsp-hover))
 
   (:with-mode (c-mode c++-mode java-mode nix-mode rustic-mode cmake-mode terraform-mode)
     (:hook lsp-deferred))
@@ -92,11 +92,11 @@
   (:load-after lsp)
   (:when-loaded
     (setopt lsp-ui-doc-enable t
-             lsp-ui-doc-header t
-             lsp-ui-doc-include-signature t
-             lsp-ui-doc-border '(face-foreground 'default)
-             lsp-ui-sideline-show-code-actions t
-             lsp-ui-sideline-delay 0.05)))
+            lsp-ui-doc-header t
+            lsp-ui-doc-include-signature t
+            lsp-ui-doc-border '(face-foreground 'default)
+            lsp-ui-sideline-show-code-actions t
+            lsp-ui-sideline-delay 0.05)))
 
 (setup lsp-java
   (:disable t)
@@ -119,19 +119,19 @@
     (add-to-list 'eglot-server-programs '(yaml-mode . ("yaml-language-server" "--stdio")))
     (add-to-list 'eglot-server-programs '(yaml-ts-mode . ("yaml-language-server" "--stdio")))
 
-    ; NOTE: Consider moving this somewhere else, splitting the config in multiple parts
+                                        ; NOTE: Consider moving this somewhere else, splitting the config in multiple parts
     (setq-default
      eglot-workspace-configuration
      '(:redhat (:telemetry (:enabled :json-false))
-       ; NOTE: Also consider https://github.com/tepea-code/yaml-schema-router
-       :yaml
-        (:completion t
-         :hover t
-         :validate t
-         :format (:enable :json-false)
-         :schemaStore (:enable t)
-         :schemas (kubernetes ["k8s/**/*.yaml" "kubernetes/**/*.yaml" "manifests/**/*.yaml"])
-         :kubernetesCRDStore (:enable t)))))
+                                        ; NOTE: Also consider https://github.com/tepea-code/yaml-schema-router
+               :yaml
+               (:completion t
+                            :hover t
+                            :validate t
+                            :format (:enable :json-false)
+                            :schemaStore (:enable t)
+                            :schemas (kubernetes ["k8s/**/*.yaml" "kubernetes/**/*.yaml" "manifests/**/*.yaml"])
+                            :kubernetesCRDStore (:enable t)))))
 
   ;; This hook also runs when Eglot stops managing the buffer
   (defun archer-eglot-setup-capf ()
@@ -155,7 +155,7 @@
 
   ;; Hooks
   (:with-mode (c-mode c++-mode c-ts-mode c++-ts-mode java-mode nix-mode nix-ts-mode
-                python-mode python-ts-mode rustic-mode terraform-mode yaml-mode yaml-ts-mode)
+                      python-mode python-ts-mode rustic-mode terraform-mode yaml-mode yaml-ts-mode)
     (:hook eglot-ensure)))
 
 (setup eglot-java

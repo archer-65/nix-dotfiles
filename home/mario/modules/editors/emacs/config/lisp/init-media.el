@@ -15,11 +15,11 @@
   (emms-all)
 
   (setopt emms-mode-line t
-           ;; emms-source-file-default-directory "~/idkrn/"
-           emms-info-asynchronously t
-           emms-playing-time t
-           emms-info-functions '(emms-info-exiftool)
-           emms-browser-covers 'emms-browser-cache-thumbnail-async)
+          ;; emms-source-file-default-directory "~/idkrn/"
+          emms-info-asynchronously t
+          emms-playing-time t
+          emms-info-functions '(emms-info-exiftool)
+          emms-browser-covers 'emms-browser-cache-thumbnail-async)
 
   (add-hook 'emms-player-started-hook #'emms-notify-track-description))
 

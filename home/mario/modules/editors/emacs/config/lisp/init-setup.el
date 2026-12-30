@@ -33,7 +33,7 @@ it includes the NAME of the setup form in the warning output."
 (unless (memq debug-on-error '(nil init))
   (define-advice setup (:around (fn head &rest args) +setup-report)
     (+with-progress ((format "[Setup] %S..." head))
-      (apply fn head args))))
+                    (apply fn head args))))
 
 ;; Forms section
 (setup-define :quit

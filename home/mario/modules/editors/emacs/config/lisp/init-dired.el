@@ -23,13 +23,13 @@
             dired-free-space nil))
 
   (setopt dired-listing-switches "-agho --group-directories-first"
-           dired-kill-when-opening-new-dired-buffer t
-           dired-recursive-copies 'always
-           dired-recursive-deletes 'always
-           dired-auto-revert-buffer #'dired-directory-changed-p
-           dired-dwim-target t
-           dired-hide-details-hide-symlink-targets nil
-           delete-by-moving-to-trash t)
+          dired-kill-when-opening-new-dired-buffer t
+          dired-recursive-copies 'always
+          dired-recursive-deletes 'always
+          dired-auto-revert-buffer #'dired-directory-changed-p
+          dired-dwim-target t
+          dired-hide-details-hide-symlink-targets nil
+          delete-by-moving-to-trash t)
 
   (:with-map dired-jump-map
     (:bind "j" dired-jump))
@@ -39,9 +39,9 @@
 
 (setup (:require dired-x)
   (setopt dired-clean-confirm-killing-deleted-buffers t
-           dired-clean-up-buffers-too t
-           dired-x-hands-off-my-keys t
-           dired-omit-files "^\\.$\\|^\\.[^.]")
+          dired-clean-up-buffers-too t
+          dired-x-hands-off-my-keys t
+          dired-omit-files "^\\.$\\|^\\.[^.]")
 
   (:with-map dired-mode-map
     (:bind "C-c d" dired-omit-mode))
@@ -54,20 +54,20 @@
 
 (setup (:require dired-aux)
   (setopt dired-create-destination-dirs 'always
-           dired-do-revert-buffer t
-           dired-isearch-filenames 'dwim
-           dired-vc-rename-file t))
+          dired-do-revert-buffer t
+          dired-isearch-filenames 'dwim
+          dired-vc-rename-file t))
 
 (setup (:require wdired)
   (setopt wdired-allow-to-change-permissions t
-           wdired-create-parent-directories t))
+          wdired-create-parent-directories t))
 
 (setup (:require image-dired)
   (setopt image-dired-external-viewer "xdg-open"
-           image-dired-thumb-size 80
-           image-dired-thumb-margin 2
-           image-dired-thumb-relief 0
-           image-dired-thumbs-per-row 4)
+          image-dired-thumb-size 80
+          image-dired-thumb-margin 2
+          image-dired-thumb-relief 0
+          image-dired-thumbs-per-row 4)
 
   (:with-map image-dired-thumbnail-mode-map
     (:bind "<return>" #'image-dired-thumbnail-display-external)))
@@ -83,8 +83,8 @@
   (setopt dired-subtree-use-backgrounds nil)
   (:with-map dired-mode-map
     (:bind
-      "<tab>" dired-subtree-toggle
-      "<backtab>" dired-subtree-remove)))
+     "<tab>" dired-subtree-toggle
+     "<backtab>" dired-subtree-remove)))
 
 (setup dired-sidebar
   (:pkg t)
@@ -105,8 +105,8 @@
 (setup trashed
   (:pkg t)
   (setopt trashed-action-confirmer 'y-or-n-p
-           trashed-use-header-line t
-           trashed-sort-key '("Date deleted" . t)))
+          trashed-use-header-line t
+          trashed-sort-key '("Date deleted" . t)))
 
 (provide 'init-dired)
 ;;; init-dired.el ends here

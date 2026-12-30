@@ -8,31 +8,31 @@
 
 (setup corfu
   (:pkg (:files (:defaults "extensions/*")
-                   :includes (corfu-history corfu-popupinfo corfu-info)))
+                :includes (corfu-history corfu-popupinfo corfu-info)))
   (setopt corfu-cycle t
-           corfu-auto t
-           corfu-auto-delay 0.3
-           corfu-auto-prefix 3
-           corfu-separator ?\s
-           corfu-quit-at-boundary 'separator
-           corfu-quit-no-match 'separator
-           corfu-preview-current #'insert
-           corfu-preselect-first t
-           corfu-preselect 'valid
-           corfu-on-exact-match #'insert
-           corfu-echo-documentation 0.25
-           corfu-min-width 30
-           corfu-scroll-margin 5)
+          corfu-auto t
+          corfu-auto-delay 0.3
+          corfu-auto-prefix 3
+          corfu-separator ?\s
+          corfu-quit-at-boundary 'separator
+          corfu-quit-no-match 'separator
+          corfu-preview-current #'insert
+          corfu-preselect-first t
+          corfu-preselect 'valid
+          corfu-on-exact-match #'insert
+          corfu-echo-documentation 0.25
+          corfu-min-width 30
+          corfu-scroll-margin 5)
 
   (:with-map corfu-map
     (:bind
-      "C-n"      corfu-next
-      [tab]      corfu-next
-      "C-p"      corfu-previous
-      [backtab]  corfu-previous
-      "<escape>" corfu-quit
-      "<return>" corfu-insert
-      "M-SPC"    corfu-insert-separator))
+     "C-n"      corfu-next
+     [tab]      corfu-next
+     "C-p"      corfu-previous
+     [backtab]  corfu-previous
+     "<escape>" corfu-quit
+     "<return>" corfu-insert
+     "M-SPC"    corfu-insert-separator))
 
   ;; Cute extras ;)
   (defun contrib-corfu-beginning-of-prompt ()
@@ -55,9 +55,9 @@
 
   (:with-map corfu-map
     (:bind
-      [remap move-beginning-of-line] #'corfu-beginning-of-prompt
-      [remap move-end-of-line] #'corfu-end-of-prompt
-      "M-m" contrib-corfu-move-to-minibuffer))
+     [remap move-beginning-of-line] #'corfu-beginning-of-prompt
+     [remap move-end-of-line] #'corfu-end-of-prompt
+     "M-m" contrib-corfu-move-to-minibuffer))
 
   ;; Found in Prot's configuration
   (defun contrib-corfu-enable-always-in-minibuffer ()
@@ -99,21 +99,21 @@ Useful for prompts such as `eval-expression' and `shell-command'."
   (:load-after corfu)
   (:with-map corfu-map
     (:bind
-      "M-d" corfu-info-documentation
-      "M-l" corfu-info-location)))
+     "M-d" corfu-info-documentation
+     "M-l" corfu-info-location)))
 
 (setup kind-icon
   (:pkg t)
   (:with-after corfu
     (setopt kind-icon-default-face 'corfu-default
-             kind-icon-default-style '(:padding 0 :stroke 0 :margin 0 :radius 0 :height 0.7 :scale 1.0))
+            kind-icon-default-style '(:padding 0 :stroke 0 :margin 0 :radius 0 :height 0.7 :scale 1.0))
     (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter)))
 
 (setup cape
   (:pkg t)
   ;; Needed for company-backends!
   (setup company
-  (:pkg t)
+    (:pkg t)
     (:autoload company-grab))
 
   (dolist (backend '(cape-elisp-symbol cape-keyword cape-file cape-history cape-dabbrev))

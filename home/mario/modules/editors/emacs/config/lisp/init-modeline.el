@@ -36,7 +36,7 @@
 (setup recursion-indicator
   (:pkg t)
   (setopt recursion-indicator-general (concat "general" (all-the-icons-material "cached" :v-adjust -0.1))
-           recursion-indicator-minibuffer (concat "minibuffer " (all-the-icons-material "cached" :v-adjust -0.1)))
+          recursion-indicator-minibuffer (concat "minibuffer " (all-the-icons-material "cached" :v-adjust -0.1)))
 
   (setq-default mode-line-modes
                 (seq-filter (lambda (s)
@@ -52,15 +52,15 @@
   (:pkg t)
   ;; For `keycast-mode'
   (setopt keycast-mode-line-window-predicate #'keycast-active-frame-bottom-right-p
-           keycast-separator-width 1
-           keycast-mode-line-remove-tail-elements nil
-           keycast-mode-line-format "%3s%k%c%r"
-           keycast-mode-line-insert-after 'mode-line-misc-info)
+          keycast-separator-width 1
+          keycast-mode-line-remove-tail-elements nil
+          keycast-mode-line-format "%3s%k%c%r"
+          keycast-mode-line-insert-after 'mode-line-misc-info)
 
   ;; For `keycast-log-mode'
   (setopt keycast-log-format "%-20K%C\n"
-           keycast-log-newest-first t
-           keycast-log-frame-alist '((minibuffer . nil)))
+          keycast-log-newest-first t
+          keycast-log-frame-alist '((minibuffer . nil)))
 
   ;; Based on Prot's configuration
   (:when-loaded

@@ -11,10 +11,10 @@
   (:require pdf-tools)
 
   (setopt display-buffer-alist '(("^\\*outline"
-                                   display-buffer-in-side-window
-                                   (side . left)
-                                   (window-width . 0.20)
-                                   (inhibit-switch-frame . t)))))
+                                  display-buffer-in-side-window
+                                  (side . left)
+                                  (window-width . 0.20)
+                                  (inhibit-switch-frame . t)))))
 
 
 (setup saveplace-pdf-view

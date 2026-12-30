@@ -68,14 +68,14 @@
   (:require)
   (:hook-into prog-mode)
   (setopt mode-require-final-newline t
-           require-final-newline t))
+          require-final-newline t))
 
 ;; Tabs, indentation, and the TAB key
 (setup indent
   (setopt tab-always-indent 'complete
-           tab-first-completion 'word-or-paren-or-punct
-           tab-width 2
-           indent-tabs-mode nil)) ; Use spaces!
+          tab-first-completion 'word-or-paren-or-punct
+          tab-width 2
+          indent-tabs-mode nil)) ; Use spaces!
 
 (setup rainbow-delimiters
   (:pkg t)
