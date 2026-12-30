@@ -160,7 +160,6 @@ in {
         };
 
         startup = [
-          {command = "corectrl";}
           {
             command = "autotiling";
             always = true;

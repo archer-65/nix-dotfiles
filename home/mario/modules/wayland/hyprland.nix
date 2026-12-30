@@ -268,7 +268,6 @@ in {
             "hyprland.start"
             (mkLuaInline ''
               function()
-                hl.exec_cmd("corectrl")
                 hl.exec_cmd("polychromatic-tray-applet")
                 ${
                 optionalString (!noctalia)

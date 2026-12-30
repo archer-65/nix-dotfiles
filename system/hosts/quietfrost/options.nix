@@ -5,7 +5,10 @@
       audio.enable = true;
       monitoring = {
         enable = true;
-        corectrl.enable = true;
+        lact = {
+          enable = true;
+          configFile = ./lact.yaml;
+        };
       };
       razer.enable = true;
       qmk.enable = true;
