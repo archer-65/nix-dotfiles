@@ -39,6 +39,9 @@ in {
       # quotes the integer keys of the fan curve, which lactd rejects.
       services.lact.enable = true;
 
+      # lactd does not see edits made outside the GUI, and its next save would
+      # overwrite them: run `systemctl restart lactd` after changing the file.
+      #
       # NOTE: lactd runs as root and executes the profile hooks in this file, so
       # whoever can write to it is effectively root.
       environment.etc."lact/config.yaml".source = lactConfig;
