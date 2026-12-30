@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame. To use it locally:
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style(emacs): reindent
+4e522ca634ecf879bb3f43d471101d8fb9a25a5b
