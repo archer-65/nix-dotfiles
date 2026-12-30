@@ -11,7 +11,23 @@
       experimental-features = ["nix-command" "flakes"];
       warn-dirty = false;
     };
+
+    # The system garbage collection does not expire user profiles, such as
+    # standalone Home Manager generations. Same retention as the system one.
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
   };
+
+  # On Darwin, Home Manager passes `gc.options` unsplit, as the single argument
+  # "--delete-older-than 14d", and Nix fails with "unrecognised flag"
+  launchd.agents.nix-gc.config.ProgramArguments = lib.mkForce [
+    "${config.nix.package}/bin/nix-collect-garbage"
+    "--delete-older-than"
+    "14d"
+  ];
 
   systemd.user.startServices = "sd-switch";
 
