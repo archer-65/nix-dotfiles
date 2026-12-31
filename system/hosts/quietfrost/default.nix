@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   lib,
   ...
@@ -41,6 +42,9 @@
       useOSProber = true;
     };
   };
+
+  # Shown by `nixos-version --json` and `nixos-rebuild list-generations`.
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   networking.interfaces.enp42s0.useDHCP = true;
 
