@@ -16,6 +16,10 @@
     "zswap.enabled=0"
   ];
 
+  # Fan readings only: the BIOS keeps controlling the fans.
+  # The in-tree `nct6683` also supports the NCT6687D of this board.
+  boot.kernelModules = ["nct6683"];
+
   boot.initrd.kernelModules = [];
   boot.initrd.availableKernelModules = [];
   boot.supportedFilesystems = ["ntfs"];
