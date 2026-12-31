@@ -22,6 +22,7 @@ in {
         just
         jq
         rclone
+        ripgrep-all
         rsync
         yq-go
       ];
