@@ -107,6 +107,10 @@
     fi
   '';
 
+  # If memory runs out, kill a build before my session (user units have 100)
+  # https://github.com/nix-community/srvos/blob/main/nixos/common/nix.nix
+  systemd.services.nix-daemon.serviceConfig.OOMScoreAdjust = 250;
+
   # https://www.reddit.com/r/NixOS/comments/1enj0ab/note_to_self_do_not_collect_garbage_and_optimise
   systemd.services.nix-optimise = {
     after = ["nix-gc.service"];
