@@ -15,7 +15,38 @@ in {
     system.modules.credentials.ssh.enable = lib.mkDefault true;
     services.openssh.authorizedKeysInHomedir = lib.mkDefault false;
 
+    # Same time zone in logs everywhere.
+    time.timeZone = "UTC";
+
+    # Nothing here needs a desktop, or the manual at hand.
+    fonts.fontconfig.enable = lib.mkDefault false;
+    documentation.enable = lib.mkDefault false;
+
+    # Name resolution for local networks, can be spoofed by other hosts.
+    services.resolved.settings.Resolve.LLMNR = false;
+
+    systemd = {
+      # Nobody can log in to the emergency shell: root is locked. Keep booting
+      # instead, so that SSH may still come up.
+      enableEmergencyMode = false;
+
+      sleep.settings.Sleep = {
+        AllowSuspend = false;
+        AllowHibernation = false;
+      };
+
+      # Reboot if the system hangs. No effect without a watchdog device.
+      settings.Manager = {
+        RuntimeWatchdogSec = lib.mkDefault "15s";
+        RebootWatchdogSec = lib.mkDefault "30s";
+      };
+    };
+
     users = {
+      # No password is needed anywhere: SSH keys to log in, no password for sudo.
+      # Changes made by hand (`passwd`, `useradd`) are reverted at each switch.
+      mutableUsers = false;
+
       users = {
         root = {
           initialPassword = lib.mkForce null;

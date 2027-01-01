@@ -4,7 +4,9 @@ ARM NixOS host on OCI A1, with 2 OCPUs, 12 GB RAM and a disposable boot disk. Pr
 
 ## Server profile
 
-`system.modules.core.server.enable` uses declarative SSH keys, locks password login for root and the primary user, and defaults to passwordless wheel sudo. Keep the administrative SSH key available; there is no console password fallback.
+`system.modules.core.server.enable` uses declarative SSH keys, locks password login for root and the primary user, and defaults to passwordless wheel sudo. Keep the administrative SSH key available; there is no console password fallback. Users are immutable: change them here, not with `passwd` or `useradd`.
+
+The OCI serial console shows boot messages only, since no account has a password. Without the SSH key, the way back in is to replace the instance.
 
 The profile keeps five systemd-boot entries to leave room on Apollo's 512 MiB EFI partition.
 
