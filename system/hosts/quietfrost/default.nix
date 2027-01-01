@@ -11,7 +11,6 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelParams = [
-    "initcall_blacklist=acpi_cpufreq_init"
     "amd_pstate=active"
     "amdgpu.dcfeaturemask=0x8"
     "zswap.enabled=0"
