@@ -22,6 +22,7 @@ in {
       hyprland = {
         enable = true;
         package = pkgs.inputs.hyprland.hyprland;
+        portalPackage = pkgs.inputs.hyprland.xdg-desktop-portal-hyprland;
         xwayland.enable = true;
       };
     };

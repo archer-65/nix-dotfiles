@@ -606,11 +606,15 @@ in {
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
-      extraPortals = [pkgs.xdg-desktop-portal-gtk];
+      # Home Manager hides the system portals, so list gnome-keyring here too.
+      extraPortals = [pkgs.xdg-desktop-portal-gtk pkgs.gnome-keyring];
       configPackages = [pkgs.inputs.hyprland.hyprland];
       config = {
         common.default = ["*"];
-        hyprland.default = ["gtk" "hyprland"];
+        hyprland = {
+          default = ["gtk" "hyprland"];
+          "org.freedesktop.impl.portal.Secret" = ["gnome-keyring"];
+        };
       };
     };
   };
