@@ -11,7 +11,7 @@
 in {
   # For every flake input, aliases 'pkgs.inputs.${flake}' to
   # 'inputs.${flake}.packages.${pkgs.system}' or
-  # 'inputs.${flake}.legacyPackages.${pkgs.system}' or
+  # 'inputs.${flake}.legacyPackages.${pkgs.system}', preferring the former
   flake-inputs = final: _: {
     inputs =
       builtins.mapAttrs (
@@ -19,9 +19,7 @@ in {
           legacyPackages = (flake.legacyPackages or {}).${final.stdenv.hostPlatform.system} or {};
           packages = (flake.packages or {}).${final.stdenv.hostPlatform.system} or {};
         in
-          if legacyPackages != {}
-          then legacyPackages
-          else packages
+          legacyPackages // packages
       )
       inputs;
   };

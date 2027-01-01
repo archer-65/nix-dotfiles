@@ -89,6 +89,7 @@ in {
       programs.command-not-found.enable = false;
       programs.nix-index = {
         enable = true;
+        package = pkgs.inputs.nix-index-database.nix-index-with-small-db;
         enableBashIntegration = true;
         enableZshIntegration = true;
       };
