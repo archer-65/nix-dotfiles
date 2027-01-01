@@ -18,7 +18,9 @@
   ];
 
   # Fan readings only: the BIOS keeps controlling the fans.
-  # The in-tree `nct6683` also supports the NCT6687D of this board.
+  # The in-tree `nct6683` also supports the NCT6687D of this board, read-only.
+  # The out-of-tree `nct6687d` (used by nixos-hardware for this board) adds fan
+  # control, which I do not need, and could break with each new kernel.
   boot.kernelModules = ["nct6683"];
 
   boot.initrd.kernelModules = [];
