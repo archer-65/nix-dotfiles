@@ -33,6 +33,13 @@
       # bail early on missing cache hits
       connect-timeout = 5;
 
+      # build locally if a download from a cache fails
+      fallback = true;
+
+      # free up to 3 GiB during a build if less than 512 MiB are left
+      min-free = 512 * 1024 * 1024;
+      max-free = 3 * 1024 * 1024 * 1024;
+
       # show more log lines for failed builds
       log-lines = 30;
 
