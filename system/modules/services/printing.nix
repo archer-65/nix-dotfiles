@@ -7,10 +7,10 @@
 with lib; let
   cfg = config.system.modules.services.printing;
 
-  # Common to cupsd and cups-browsed. Neither upstream nor nixpkgs sandbox them
-  # (nixpkgs only sets `PrivateTmp` for cupsd), so check here first if printing
-  # breaks after an update. Both still run as root and can reach D-Bus: this
-  # limits the damage of a bug, it is not a full isolation.
+  # Neither upstream nor nixpkgs sandbox cupsd (nixpkgs only sets `PrivateTmp`),
+  # so check here first if printing breaks after an update. It still runs as root
+  # and can reach D-Bus: this limits the damage of a bug, it is not a full
+  # isolation.
   sandbox = {
     NoNewPrivileges = true;
     ProtectSystem = "strict";
@@ -41,14 +41,15 @@ in {
     # Enable CUPS
     services.printing = {
       enable = true;
-      drivers = with pkgs; [
-        pkgs.hplipWithPlugin
-        pkgs.samsung-unified-linux-driver
-        cups-filters
-        cups-browsed
-      ];
+      # The HP Laser 107w speaks SPL: its PPD needs `rastertospl` from here.
+      drivers = [pkgs.samsung-unified-linux-driver];
+      # Only creates queues for discovered printers, and mine was added by hand.
+      browsed.enable = false;
     };
 
+    # The queue has a `dnssd://` URI: each job looks the printer up through Avahi
+    # and resolves its `.local` name. The answers are multicast, which conntrack
+    # does not match to the query, so the port has to be open.
     services.avahi = {
       enable = true;
       nssmdns4 = true;
@@ -85,17 +86,6 @@ in {
         DevicePolicy = "closed";
         DeviceAllow = ["char-usb_device rw"];
         # No `MemoryDenyWriteExecute`: proprietary filters run in here.
-      };
-
-    systemd.services.cups-browsed.serviceConfig =
-      sandbox
-      // {
-        ReadWritePaths = ["/var/cache/cups"];
-        CapabilityBoundingSet = "";
-        PrivateDevices = true;
-        PrivateTmp = true;
-        MemoryDenyWriteExecute = true;
-        UMask = "0077";
       };
   };
 }
