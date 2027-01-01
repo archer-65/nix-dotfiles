@@ -99,6 +99,14 @@
     nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
   };
 
+  # Show what changes before each switch, never block it
+  system.preSwitchChecks.diff = ''
+    if [[ -e /run/current-system && -e "''${1-}" ]]; then
+      ${lib.getExe config.nix.package} --extra-experimental-features nix-command \
+        store diff-closures /run/current-system "$1" || true
+    fi
+  '';
+
   # https://www.reddit.com/r/NixOS/comments/1enj0ab/note_to_self_do_not_collect_garbage_and_optimise
   systemd.services.nix-optimise = {
     after = ["nix-gc.service"];
