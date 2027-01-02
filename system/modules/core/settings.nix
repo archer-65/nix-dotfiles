@@ -15,7 +15,7 @@
       auto-optimise-store = true;
 
       # let the system decide the number of max jobs
-      max-jobs = "auto";
+      max-jobs = lib.mkDefault "auto";
 
       # build inside sandboxed environments
       sandbox = true;
@@ -69,8 +69,8 @@
       use-cgroups = true;
 
       # for direnv GC roots
-      keep-outputs = true;
-      keep-derivations = true;
+      keep-outputs = lib.mkDefault true;
+      keep-derivations = lib.mkDefault true;
     };
 
     gc = {

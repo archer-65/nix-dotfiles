@@ -1,6 +1,10 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   # Timezone
-  time.timeZone = "Europe/Rome";
+  time.timeZone = lib.mkDefault "Europe/Rome";
 
   # Locale
   i18n.defaultLocale = "en_US.UTF-8";
