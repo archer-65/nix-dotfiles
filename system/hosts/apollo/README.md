@@ -1,32 +1,30 @@
 # Apollo
 
-ARM NixOS host on OCI A1, with 2 OCPUs, 12 GB RAM and a disposable boot disk. Provisioning is described in [infra/compute](../../../infra/compute/README.md).
+ARM server on Oracle Cloud, with 2 OCPUs and 12 GB of RAM. It will run Karakeep, reached through Tailscale.
 
-## Server profile
+[infra/compute](../../../infra/compute/README.md) creates the instance. The settings shared with other servers are described in [system](../../README.md).
 
-`system.modules.core.server.enable` uses declarative SSH keys, locks password login for root and the primary user, and defaults to passwordless wheel sudo. Keep the administrative SSH key available; there is no console password fallback. Users are immutable: change them here, not with `passwd` or `useradd`.
+- No account has a password, so the serial console only shows boot messages. If I lose the SSH keys, I have to replace the instance.
+- Only five boot entries are kept, because the EFI partition is 512 MB.
+- Secrets are encrypted for the SSH host key. A new instance has a new key, so encrypt them again before the first switch. It also has to join Tailscale again.
+- Leave the public SSH port open until Tailscale works, then close it with `bootstrap_ssh` in the compute stack.
 
-The OCI serial console shows boot messages only, since no account has a password. Without the SSH key, the way back in is to replace the instance.
+## Costs
 
-The profile keeps five systemd-boot entries to leave room on Apollo's 512 MiB EFI partition.
+The account is Pay As You Go, so anything over the free limits is billed. The [free part](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), in the home region only, is:
 
-Apollo uses networkd with a 30-second wait for IPv4, limits Nix to one two-core build at a time, and uses bounded journals and zram swap.
+- 1,500 OCPU hours and 9,000 GB hours a month. Apollo uses almost all of it, so delete the old instance before creating a new one.
+- 200 GB of disks in total, and five volume backups.
 
-## Tailscale
+Budgets only send an email. To block larger instances, set the compartment quotas `standard-a1-core-count` to 2 and `standard-a1-memory-count` to 12. They apply to each availability domain, so set them to 0 in the ones Apollo doesn't use.
 
-`system.modules.services.tailscale.enable` starts the daemon. Enrollment remains manual until an encrypted auth key is configured; no key is included in this repository.
+Oracle can also take back free instances that look idle. Keep backups somewhere else.
 
-When ready:
+## Before the first start
 
-1. Use `host-key.pub` as Apollo's SSH age recipient in a separate SOPS rule for `system/hosts/apollo/secrets.yaml`. Include an independent personal recovery recipient.
-2. Create a short-lived, single-use, non-ephemeral Tailscale **auth key**. Use only tags allowed by the tailnet policy, and preapprove the device if approval is required.
-3. Encrypt it in `secrets.yaml` under `tailscale_auth_key`. Add the encrypted file to Git so the flake can include it.
-4. Set `system.modules.services.tailscale.auth.sopsFile = ./secrets.yaml;` in `options.nix`.
-
-The module decrypts the key to a root-only runtime file and passes its path to NixOS's `tailscaled-autoconnect` service. It orders enrollment after SOPS when systemd activation is used. It does not enable Tailscale SSH, subnet routing, exit-node features or public UDP ingress. Continue using OpenSSH and the existing tailnet access policy.
-
-Enrollment state lives in `/var/lib/tailscale`; rebooting does not consume another key. Key expiry does not itself disconnect an enrolled device, but node-key expiry and tailnet policy still apply. A replacement loses enrollment state and needs a fresh auth key. Rewrap the encrypted secrets for its new host key before activation; provisioning does not automate that yet.
-
-Keep bootstrap SSH open until Tailscale access is verified. Public SSH is closed through the compute stack's `bootstrap_ssh` setting, not by this module.
-
-References: [NixOS Tailscale options](https://search.nixos.org/options?query=services.tailscale), [auth keys](https://tailscale.com/kb/1085/auth-keys), [SOPS enrollment example](https://simonshine.dk/articles/tailscale-api-authentication-sops-nix/).
+- [ ] Finish the SSH and age work: both YubiKeys can log in, and the age key is separate from the SSH host key.
+- [ ] Update nixpkgs and check that Karakeep evaluates. On 2027-01-01 it didn't, because of an insecure `pnpm`.
+- [ ] Set `stateVersion` to the release being installed.
+- [ ] Set the budget alert and the quotas.
+- [ ] Create the Tailscale tag and OAuth client.
+- [ ] Decide where to back up `/var/lib/karakeep`.

@@ -15,6 +15,29 @@ in {
     system.modules.credentials.ssh.enable = lib.mkDefault true;
     services.openssh.authorizedKeysInHomedir = lib.mkDefault false;
 
+    # Users have no password.
+    security.sudo.wheelNeedsPassword = false;
+
+    # Use networkd alone, and wait until one interface is up.
+    networking.networkmanager.enable = false;
+    systemd.network.wait-online = {
+      enable = true;
+      anyInterface = true;
+      timeout = 30;
+    };
+
+    # Only useful for development shells.
+    nix.settings = {
+      keep-outputs = false;
+      keep-derivations = false;
+    };
+
+    services.journald.settings.Journal = {
+      SystemMaxUse = lib.mkDefault "256M";
+      RuntimeMaxUse = lib.mkDefault "64M";
+      MaxRetentionSec = lib.mkDefault "7day";
+    };
+
     # Same time zone in logs everywhere.
     time.timeZone = "UTC";
 

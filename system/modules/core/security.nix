@@ -68,7 +68,7 @@
 
   # Sudo limited only to wheel group.
   security.sudo = {
-    wheelNeedsPassword = lib.mkDefault (!config.system.modules.core.server.enable);
+    wheelNeedsPassword = lib.mkDefault true;
     execWheelOnly = true;
   };
 }

@@ -4,10 +4,8 @@
   pkgs,
   modulesPath,
   ...
-}:
-
-{
-  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+}: {
+  imports = [(modulesPath + "/profiles/qemu-guest.nix")];
 
   boot.initrd.availableKernelModules = [
     "xhci_pci"
@@ -25,7 +23,7 @@
   ];
 
   # NTP server of OCI, reachable from every instance.
-  networking.timeServers = [ "169.254.169.254" ];
+  networking.timeServers = ["169.254.169.254"];
 
   boot.loader = {
     systemd-boot = {
@@ -40,5 +38,5 @@
     interval = "monthly";
   };
 
-  swapDevices = [ ];
+  swapDevices = [];
 }

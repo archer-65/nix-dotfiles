@@ -1,9 +1,6 @@
 {pkgs, ...}: {
   system.modules = {
-    core = {
-      cachix.enable = true;
-      server.enable = true;
-    };
+    core.server.enable = true;
 
     services.tailscale.enable = true;
 

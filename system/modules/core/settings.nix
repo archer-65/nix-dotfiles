@@ -117,7 +117,7 @@
   };
 
   # https://github.com/NotAShelf/nyx/blob/d407b4d6e5ab7f60350af61a3d73a62a5e9ac660/modules/core/common/system/nix/module.nix#L236-L244
-  systemd.services.nix-gc = lib.mkIf (!config.system.modules.core.server.enable) {
+  systemd.services.nix-gc = {
     unitConfig.ConditionACPower = true;
   };
 }
